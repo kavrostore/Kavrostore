@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>KAVRO — Wear the Difference</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">KAVRO<span>.</span></a>
+    <nav><a href="#shop">المتجر</a><a href="#about">عن KAVRO</a></nav>
+    <button id="admin-open" class="outline">لوحة التحكم</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">NEW SEASON · KAVRO</p>
+        <h1>البس اختلافك<span>.</span></h1>
+        <p>قطع مختارة. تفاصيل بسيطة. حضور لا يُنسى.</p>
+        <a class="primary" href="#shop">تسوّق الآن</a>
+      </div>
+      <div class="hero-mark">K<br><span>V</span></div>
+    </section>
+
+    <section id="shop" class="shop section">
+      <div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>اكتشف المجموعة</h2></div><span id="product-count" class="muted"></span></div>
+      <div id="products" class="products"><p class="muted">جاري تحميل المنتجات...</p></div>
+    </section>
+
+    <section id="about" class="about section">
+      <p class="eyebrow">OUR MINDSET</p><h2>Wear the Difference.</h2>
+      <p>في KAVRO، أسلوبك هو توقيعك. اختار القطعة اللي تعبّر عنك.</p>
+    </section>
+  </main>
+
+  <footer><span class="brand">KAVRO<span>.</span></span><span>© KAVRO — Wear the Difference</span></footer>
+
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="close-modal" class="close" aria-label="إغلاق">×</button>
+      <div id="auth-view">
+        <p class="eyebrow">KAVRO ADMIN</p><h2>دخول لوحة التحكم</h2>
+        <form id="login-form">
+          <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username"></label>
+          <label>كلمة المرور<input id="password" type="password" required autocomplete="current-password"></label>
+          <button class="primary full" type="submit">تسجيل الدخول</button>
+        </form>
+        <p id="auth-message" class="message"></p>
+      </div>
+      <div id="dashboard-view" class="hidden">
+        <div class="section-head"><h2>إدارة المنتجات</h2><button id="logout" class="outline">خروج</button></div>
+        <form id="product-form">
+          <input id="edit-id" type="hidden">
+          <label>اسم المنتج<input id="p-name" required maxlength="100"></label>
+          <label>الوصف<textarea id="p-description" rows="3"></textarea></label>
+          <div class="two">
+            <label>السعر<input id="p-price" type="number" min="0" step="0.01" required></label>
+            <label>المخزون<input id="p-stock" type="number" min="0" step="1" value="0" required></label>
+          </div>
+          <label>صورة المنتج<input id="p-image" type="file" accept="image/*"></label>
+          <button class="primary full" type="submit">حفظ المنتج</button>
+          <button id="cancel-edit" class="outline full hidden" type="button">إلغاء التعديل</button>
+        </form>
+        <p id="dashboard-message" class="message"></p>
+        <div id="admin-products" class="admin-products"></div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
