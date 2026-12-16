@@ -1,5 +1,5 @@
-// KAVRO store configuration. The publishable key is intended for browser use.
-const SUPABASE_URL = "https://nsnoakxvqphzerpprhdg.supabase.co";
+// KAVRO store configuration. The publishable key is intended for browser use. 
+const SUPABASE_URL = "https://vbmwrcngvskqtfngjnfl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fvvYKVSl45YsycpWSLgw_Q_hUX8hsa0";
 const db = (window.supabase && window.supabase.createClient)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
